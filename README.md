@@ -4,11 +4,11 @@ A reference implementation showing how to capture per-request text and document 
 
 ## Why we published it
 
-DeepL provides API users with a range of out-of-the-box reporting tools (e.g. [CSV export](https://developers.deepl.com/docs/getting-started/managing-api-keys#get-api-key-level-usage), [admin analytics API](https://developers.deepl.com/api-reference/admin-api/organization-usage-analytics), [`/usage` endpoint](https://developers.deepl.com/api-reference/usage-and-quota)). But we do not provide customers with raw, request-level usage and error data. 
+DeepL provides API users with a range of out-of-the-box reporting tools (e.g. [CSV export](https://developers.deepl.com/docs/getting-started/managing-api-keys#get-api-key-level-usage), [admin analytics API](https://developers.deepl.com/api-reference/admin-api/organization-usage-analytics), [`/usage` endpoint](https://developers.deepl.com/api-reference/usage-and-quota)), but don't provide customers with raw, request-level usage and error data.
 
-Some users will require more flexibility than our reporting tools currently offer. We've seen users with advanced reporting requirements succeed by creating their own reporting dashboards using log-level data that they themselves capture and store. 
+Some users need more flexibility than our reporting tools currently offer. We've seen users with advanced reporting requirements succeed by building their own dashboards on log-level data they capture themselves.
 
-We wanted to share this pattern in demo form in case other users find value in it, too. 
+We wanted to share the pattern in case it's useful to others.
 
 ## What it does
 
@@ -35,13 +35,13 @@ Data is stored in a local DuckDB file and visualised via a four-tab Streamlit da
 
 ## Dashboard tabs
 
-**Usage** — successful requests only (`is_success = true`). Summary metrics (billed characters, request count, language pairs) plus a breakdown table groupable by any combination of date, language pair, reporting tag, API key, and translation type. CSV export on the breakdown table.
+**Usage**: successful requests only (`is_success = true`). Summary metrics (billed characters, request count, language pairs) plus a breakdown table groupable by any combination of date, language pair, reporting tag, API key, and translation type. CSV export on the breakdown table.
 
-**Errors** — failed requests only (`is_success = false`). Total error count plus a breakdown table groupable by date, API key, HTTP status, document type, error code, and error message. CSV export on the breakdown table.
+**Errors**: failed requests only (`is_success = false`). Total error count plus a breakdown table groupable by date, API key, HTTP status, document type, error code, and error message. CSV export on the breakdown table.
 
-**SQL Explorer** — run arbitrary DuckDB SQL against the `translation_usage` table directly. CSV export on query results. Queries are cancelled after `SQL_TIMEOUT_SECONDS` (default: 30s).
+**SQL Explorer**: run arbitrary DuckDB SQL against the `translation_usage` table directly. CSV export on query results. Queries are cancelled after `SQL_TIMEOUT_SECONDS` (default: 30s).
 
-**About** — overview of the demo.
+**About**: overview of the demo.
 
 ## Translation types
 
@@ -73,7 +73,7 @@ python3 generate_test_data.py   # creates and populates translation_usage.duckdb
 python3 -m streamlit run app.py  # open http://localhost:8501
 ```
 
-The database file is not included in the repository. `generate_test_data.py` creates it on first run. You can run the dashboard before running the generator — it handles empty state gracefully — and a page refresh after the generator finishes will show the new data.
+The database file is not included in the repository. `generate_test_data.py` creates it on first run. You can run the dashboard before running the generator — it handles empty state gracefully; a page refresh after the generator finishes will show the new data.
 
 To reset and regenerate from scratch:
 
@@ -85,7 +85,7 @@ python3 generate_test_data.py --reset
 
 `generate_test_data.py` sends real text and document translation requests to the DeepL API and triggers four real API errors to exercise the error logging path: an invalid API key (403), an unsupported target language, a document translation where source and target language are the same, and an unsupported file type (SVG). Test document files are created under `test_docs/`.
 
-Note that running the test data generator will result in billable DeepL API usage in your account. 
+Running the test data generator makes real API calls and will accrue billable usage in your account.
 
 ## Configuration
 
@@ -100,15 +100,15 @@ All configuration is via `.env`:
 
 ## API key alias — one instance per key
 
-`DEEPL_API_KEY_ALIAS` is a deploy-time environment variable, so each running instance of the wrapper carries a single fixed alias. If you have multiple services making DeepL API calls and want to log them all to the same table with distinct key identifiers, run one instance of the wrapper per service, each with its own `.env` setting a different `DEEPL_API_KEY_ALIAS`. This is intentional — the alias is set at deploy time rather than per call, which keeps the logging layer simple and avoids leaking credential material into application code.
+`DEEPL_API_KEY_ALIAS` is a deploy-time environment variable, so each running instance of the wrapper carries a single fixed alias. If you have multiple services making DeepL API calls and want to log them all to the same table with distinct key identifiers, run one instance of the wrapper per service, each with its own `.env` setting a different `DEEPL_API_KEY_ALIAS`. The alias is set at deploy time rather than per call, which keeps the logging layer simple and avoids leaking credential material into application code.
 
 ## Logging is non-blocking
 
-Log writes happen on a dedicated background thread via a bounded in-memory queue (`maxsize=5000`). Translation calls return immediately regardless of write queue state. If the queue is full, log entries are dropped rather than blocking the caller — degraded logging, never degraded translation. Errors are logged on the same queue using the same drop-rather-than-block policy.
+Log writes happen on a dedicated background thread via a bounded in-memory queue (`maxsize=5000`). Translation calls return immediately regardless of write queue state. If the queue is full, log entries are dropped rather than blocking the caller. Degraded logging, never degraded translation. Errors are logged on the same queue using the same drop-rather-than-block policy.
 
 ## Adapting for production
 
-This is a reference pattern and not intended as a production-ready drop-in. The design choices below are intentional for a local demo — but each one has a real-world counterpart that a team using this in production can consider.
+This is a reference pattern, not a production-ready drop-in. The design choices below are deliberate; each has a real-world counterpart worth considering before going to production.
 
 **Storage**
 
@@ -118,7 +118,7 @@ This is a reference pattern and not intended as a production-ready drop-in. The 
 
 **Write throughput**
 
-- A single background thread handles all writes sequentially. At low-to-moderate request rates this is fine; at very high volumes (millions of requests/day from many concurrent callers) the worker can fall behind, the queue fills, and entries are silently dropped. The current design prioritizes translation latency over logging completeness — make sure that tradeoff is acceptable, and consider monitoring queue depth in production.
+- A single background thread handles all writes sequentially. At low-to-moderate request rates this is fine; at very high volumes (millions of requests/day from many concurrent callers) the worker can fall behind, the queue fills, and entries are silently dropped. The current design prioritizes translation latency over logging completeness. Make sure that tradeoff is acceptable, and consider monitoring queue depth in production.
 - For higher throughput, use a real message queue (Kafka, Pub/Sub, SQS) as the buffer between the translation wrapper and the persistence layer.
 
 **Durability**
