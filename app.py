@@ -14,12 +14,13 @@ st.set_page_config(page_title="DeepL Log Analytics Demo", layout="wide")
 st.markdown("""
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
-    /* 8-bit font for H1 only */
-    h1 {
+    /* 8-bit font for page title */
+    .deepl-title {
         font-family: 'Press Start 2P', monospace !important;
         font-size: 1.2rem !important;
         color: rgb(15, 43, 70) !important;
         line-height: 1.4 !important;
+        margin: 0 !important;
     }
     /* Brand navy for metric labels */
     [data-testid="stMetricLabel"] {
@@ -55,7 +56,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 st.markdown(
-    '<h1 id="deepl-log-analytics-demo" style="margin:0;font-family:\'Press Start 2P\',monospace;color:rgb(15,43,70);line-height:1.4;">DeepL Log Analytics Demo</h1>',
+    '<div class="deepl-title">DeepL Log Analytics Demo</div>',
     unsafe_allow_html=True,
 )
 
