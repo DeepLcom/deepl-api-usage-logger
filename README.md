@@ -70,7 +70,7 @@ pip install -r requirements.txt
 cp .env.example .env
 # Fill in DEEPL_API_KEY and DEEPL_API_KEY_ALIAS in .env
 python3 generate_test_data.py   # creates and populates translation_usage.duckdb
-python3 -m streamlit run app.py  # open http://localhost:8501
+streamlit run app.py            # open http://localhost:8501
 ```
 
 The database file is not included in the repository. `generate_test_data.py` creates it on first run. You can run the dashboard before running the generator — it handles empty state gracefully — and a page refresh after the generator finishes will show the new data.
@@ -84,6 +84,8 @@ python3 generate_test_data.py --reset
 ## Generating test data
 
 `generate_test_data.py` sends real text and document translation requests to the DeepL API and triggers four real API errors to exercise the error logging path: an invalid API key (403), an unsupported target language, a document translation where source and target language are the same, and an unsupported file type (SVG). Test document files are created under `test_docs/`.
+
+Note that running the test data generator will result in billable DeepL API usage in your account. 
 
 ## Configuration
 
