@@ -1,0 +1,7 @@
+.env
+# translation_usage.duckdb is not committed — generate locally with:
+# python3 generate_test_data.py --reset
+translation_usage.duckdb
+test_docs/output/
+__pycache__/
+*.pyc
