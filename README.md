@@ -85,6 +85,8 @@ python3 generate_test_data.py --reset
 
 `generate_test_data.py` sends real text and document translation requests to the DeepL API and triggers four real API errors to exercise the error logging path: an invalid API key (403), an unsupported target language, a document translation where source and target language are the same, and an unsupported file type (SVG). Test document files are created under `test_docs/`.
 
+Note that running the test data generator will result in billable DeepL API usage in your account. 
+
 ## Configuration
 
 All configuration is via `.env`:
