@@ -17,6 +17,7 @@ st.markdown("""
     /* 8-bit font for H1 only */
     h1 {
         font-family: 'Press Start 2P', monospace !important;
+        font-size: 1.2rem !important;
         color: rgb(15, 43, 70) !important;
         line-height: 1.4 !important;
     }
