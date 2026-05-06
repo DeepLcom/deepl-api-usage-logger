@@ -4,7 +4,7 @@ CREATE TABLE IF NOT EXISTS translation_usage (
     source_lang       VARCHAR(10),
     target_lang       VARCHAR(10),
     billed_characters INTEGER,
-    api_key_id        VARCHAR(255),
+    api_key_alias        VARCHAR(255),
     request_id        VARCHAR(255),
     reporting_tag     VARCHAR(100),
     is_success        BOOLEAN NOT NULL DEFAULT true,

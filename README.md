@@ -68,7 +68,7 @@ Supported document types: TXT, SRT, PDF, DOCX, XLSX, PPTX, XLIFF, HTML, PNG, JPG
 ```bash
 pip install -r requirements.txt
 cp .env.example .env
-# Fill in DEEPL_API_KEY and DEEPL_API_KEY_ID in .env
+# Fill in DEEPL_API_KEY and DEEPL_API_KEY_ALIAS in .env
 python3 generate_test_data.py   # creates and populates translation_usage.duckdb
 streamlit run app.py            # open http://localhost:8501
 ```

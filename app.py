@@ -128,7 +128,7 @@ with tab_usage:
         "Date":               ("logged_date",                             "logged_date"),
         "Language pair":      ("coalesce(source_lang, 'N/A') || ' → ' || target_lang", "language_pair"),
         "Reporting tag":      ("coalesce(reporting_tag, '(no tag)')",     "tag"),
-        "API key":            ("api_key_id",                              "api_key_id"),
+        "API key":            ("api_key_alias",                              "api_key_alias"),
         "Translation Type":   ("translation_type",                        "translation_type"),
     }
 
@@ -174,7 +174,7 @@ with tab_usage:
             "logged_date":       "Date",
             "language_pair":     "Language Pair",
             "tag":               "Reporting Tag",
-            "api_key_id":        "API Key",
+            "api_key_alias":        "API Key",
             "translation_type":  "Translation Type",
             "billed_characters": "Billed Characters",
             "requests":          "Requests",
@@ -214,7 +214,7 @@ with tab_errors:
     # --- Group by ---
     ERROR_DIMENSIONS = {
         "Date":             ("logged_date",                                                                                    "logged_date"),
-        "API Key":          ("api_key_id",                                                                                    "api_key_id"),
+        "API Key":          ("api_key_alias",                                                                                    "api_key_alias"),
         "HTTP Status":      ("error_http_status",                                                                             "error_http_status"),
         "Document Type":    ("CASE WHEN translation_type = 'Document' THEN coalesce(document_type, '(unknown)') ELSE '(text)' END", "document_type"),
         "Error Code":       ("error_code",                                                                                    "error_code"),
@@ -262,7 +262,7 @@ with tab_errors:
     else:
         ERROR_COLUMN_LABELS = {
             "logged_date":        "Date",
-            "api_key_id":         "API Key",
+            "api_key_alias":         "API Key",
             "error_http_status":  "HTTP Status",
             "document_type":      "Document Type",
             "error_code":         "Error Code",
