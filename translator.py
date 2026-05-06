@@ -66,7 +66,7 @@ def translate(
         "logged_at":      datetime.now(timezone.utc),
         "logged_date":    date.today(),
         "target_lang":    target_lang,
-        "api_key_id":     os.environ.get("DEEPL_API_KEY_ID", "unknown"),
+        "api_key_alias":     os.environ.get("DEEPL_API_KEY_ALIAS", "unknown"),
         "request_id":     str(uuid.uuid4()),
         "reporting_tag":  reporting_tag,
     }
@@ -142,7 +142,7 @@ def translate_document(
         "logged_at":      datetime.now(timezone.utc),
         "logged_date":    date.today(),
         "target_lang":    target_lang,
-        "api_key_id":     os.environ.get("DEEPL_API_KEY_ID", "unknown"),
+        "api_key_alias":     os.environ.get("DEEPL_API_KEY_ALIAS", "unknown"),
         "request_id":     str(uuid.uuid4()),
         "reporting_tag":  reporting_tag,
     }

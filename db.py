@@ -18,7 +18,7 @@ def log_translation(conn: duckdb.DuckDBPyConnection, row: dict) -> None:
     conn.execute(
         """
         INSERT INTO translation_usage
-            (logged_at, logged_date, source_lang, target_lang, billed_characters, api_key_id, request_id, reporting_tag,
+            (logged_at, logged_date, source_lang, target_lang, billed_characters, api_key_alias, request_id, reporting_tag,
              is_success, error_code, error_http_status, error_message, translation_type, document_type)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
@@ -28,7 +28,7 @@ def log_translation(conn: duckdb.DuckDBPyConnection, row: dict) -> None:
             row["source_lang"],
             row["target_lang"],
             row["billed_characters"],
-            row["api_key_id"],
+            row["api_key_alias"],
             row["request_id"],
             row["reporting_tag"],
             row.get("is_success", True),
