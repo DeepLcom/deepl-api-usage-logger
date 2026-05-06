@@ -9,7 +9,7 @@ load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
 
 from db import get_connection
 
-st.set_page_config(page_title="DeepL Log Analytics Demo", layout="wide")
+st.set_page_config(page_title="DeepL Log Analytics Demo", page_icon="🪵", layout="wide")
 
 st.markdown("""
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
