@@ -55,7 +55,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 st.markdown(
-    '<h1 style="margin:0;font-family:\'Press Start 2P\',monospace;color:rgb(15,43,70);line-height:1.4;">DeepL Log Analytics Demo</h1>',
+    '<h1 id="deepl-log-analytics-demo" style="margin:0;font-family:\'Press Start 2P\',monospace;color:rgb(15,43,70);line-height:1.4;">DeepL Log Analytics Demo</h1>',
     unsafe_allow_html=True,
 )
 
