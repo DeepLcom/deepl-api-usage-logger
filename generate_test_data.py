@@ -55,14 +55,14 @@ if not demo_svg.exists():
 # ── Text translation test cases ───────────────────────────────────────────────
 test_cases = [
     # (texts, target_lang, reporting_tag)
-    (["Guten Morgen!", "Wie geht es Ihnen?"], "EN-US", "team-alpha"),
-    (["Bonjour tout le monde.", "Merci beaucoup."], "EN-US", "team-alpha"),
-    (["Hello, how are you?", "Good morning!"], "DE", "team-beta"),
-    (["The weather is nice today."], "FR", "team-beta"),
-    (["Gracias por su ayuda."], "EN-US", "team-gamma"),
-    (["Ich liebe Berlin.", "Das ist sehr gut."], "ES", "team-gamma"),
+    (["Guten Morgen!", "Wie geht es Ihnen?"], "EN-US", "team-id-1"),
+    (["Bonjour tout le monde.", "Merci beaucoup."], "EN-US", "team-id-1"),
+    (["Hello, how are you?", "Good morning!"], "DE", "team-id-2"),
+    (["The weather is nice today."], "FR", "team-id-2"),
+    (["Gracias por su ayuda."], "EN-US", "team-id-3"),
+    (["Ich liebe Berlin.", "Das ist sehr gut."], "ES", "team-id-3"),
     (["今日はいい天気ですね。"], "EN-US", None),
-    (["Please translate this document carefully."], "DE", "team-alpha"),
+    (["Please translate this document carefully."], "DE", "team-id-1"),
 ]
 
 print("Sending text translations...\n")
@@ -75,15 +75,15 @@ for texts, target_lang, tag in test_cases:
 # ── Document translation test cases ───────────────────────────────────────────
 doc_cases = [
     # (input_path, target_lang, reporting_tag)
-    (demo_txt,  "DE",  "team-alpha"),
-    (demo_txt,  "FR",  "team-beta"),
-    (demo_txt,  "JA",  "team-alpha"),
-    (demo_html, "DE",  "team-beta"),
-    (demo_html, "FR",  "team-gamma"),
-    (demo_html, "JA",  "team-gamma"),
-    (demo_srt,  "DE",  "team-alpha"),
-    (demo_srt,  "FR",  "team-beta"),
-    (demo_srt,  "JA",  "team-gamma"),
+    (demo_txt,  "DE",  "team-id-1"),
+    (demo_txt,  "FR",  "team-id-2"),
+    (demo_txt,  "JA",  "team-id-1"),
+    (demo_html, "DE",  "team-id-2"),
+    (demo_html, "FR",  "team-id-3"),
+    (demo_html, "JA",  "team-id-3"),
+    (demo_srt,  "DE",  "team-id-1"),
+    (demo_srt,  "FR",  "team-id-2"),
+    (demo_srt,  "JA",  "team-id-3"),
 ]
 
 print("\nSending document translations...\n")
@@ -107,7 +107,7 @@ print("\nGenerating real errors...\n")
 real_client = translator._client
 translator._client = deepl.DeepLClient("my-api-key")
 try:
-    translate(["Hello world"], target_lang="DE", reporting_tag="team-alpha")
+    translate(["Hello world"], target_lang="DE", reporting_tag="team-id-1")
 except Exception as e:
     print(f"  [error 1 - bad key] {type(e).__name__} (HTTP {getattr(e, 'http_status_code', '?')}): {e}")
 finally:
@@ -115,7 +115,7 @@ finally:
 
 # 2. Unsupported target language (Klingon) → expect 400
 try:
-    translate(["Hello world"], target_lang="tlh", reporting_tag="team-beta")
+    translate(["Hello world"], target_lang="tlh", reporting_tag="team-id-2")
 except Exception as e:
     print(f"  [error 2 - klingon] {type(e).__name__} (HTTP {getattr(e, 'http_status_code', '?')}): {e}")
 
@@ -126,7 +126,7 @@ try:
         str(OUTPUT_DIR / "error_same_lang.txt"),
         target_lang="EN-US",
         source_lang="EN",
-        reporting_tag="team-gamma",
+        reporting_tag="team-id-3",
     )
 except Exception as e:
     print(f"  [error 3 - same lang] {type(e).__name__} (HTTP {getattr(e, 'http_status_code', '?')}): {e}")
@@ -137,7 +137,7 @@ try:
         str(demo_svg),
         str(OUTPUT_DIR / "demo_DE.svg"),
         target_lang="DE",
-        reporting_tag="team-alpha",
+        reporting_tag="team-id-1",
     )
 except Exception as e:
     print(f"  [error 4 - svg] {type(e).__name__} (HTTP {getattr(e, 'http_status_code', '?')}): {e}")
