@@ -70,7 +70,7 @@ pip install -r requirements.txt
 cp .env.example .env
 # Fill in DEEPL_API_KEY and DEEPL_API_KEY_ALIAS in .env
 python3 generate_test_data.py   # creates and populates translation_usage.duckdb
-streamlit run app.py            # open http://localhost:8501
+python3 -m streamlit run app.py  # open http://localhost:8501
 ```
 
 The database file is not included in the repository. `generate_test_data.py` creates it on first run. You can run the dashboard before running the generator — it handles empty state gracefully — and a page refresh after the generator finishes will show the new data.
