@@ -323,14 +323,16 @@ with tab_sql:
 with tab_about:
 
     st.markdown("""
-This demo shows how a team using the DeepL API can log per-request usage data — billed characters,
-language pairs, reporting tags, and API key identifiers — and explore it through a local dashboard.
+This demo shows how to logper-request usage data for the DeepL API (billed characters,
+language pairs, reporting tags, and API key identifiers) and explore it through a local dashboard.
 It covers both text and document translation, and captures errors alongside successful requests so
 teams can track usage and reliability in one place.
 
 The stack for this demo is lightweight and easy to run: the DeepL Python client is wrapped to write
 to a local DuckDB file, and Streamlit serves the dashboard with no external dependencies.
 
-The pattern is meant to show what types of reporting customers can build themselves when they need
+The pattern is meant to show what types of reporting users can build themselves when they need
 more flexibility than DeepL offers via the API Usage tab, admin analytics API, and /usage endpoint.
+
+The project is open source under an MIT license and can be found here in GitHub: https://github.com/DeepLcom/deepl-api-log-analytics-demo
     """)
