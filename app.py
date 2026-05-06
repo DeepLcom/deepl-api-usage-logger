@@ -336,5 +336,5 @@ to a local DuckDB file, and Streamlit serves the dashboard with no external depe
 The pattern is meant to show what types of reporting users can build themselves when they need
 more flexibility than DeepL offers via the API Usage tab, admin analytics API, and /usage endpoint.
 
-The project is open source under an MIT license and can be found here in GitHub: https://github.com/DeepLcom/deepl-api-log-analytics-demo
+The project is open source under the MIT license and can be found here in GitHub: https://github.com/DeepLcom/deepl-api-log-analytics-demo
     """)
