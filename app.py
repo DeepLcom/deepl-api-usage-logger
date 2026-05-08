@@ -9,7 +9,7 @@ load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
 
 from db import get_connection, init_db
 
-st.set_page_config(page_title="DeepL Log Analytics Demo", page_icon="🪵", layout="wide")
+st.set_page_config(page_title="DeepL API Usage Logger", page_icon="🪵", layout="wide")
 
 st.markdown("""
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -56,7 +56,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 st.markdown(
-    '<div class="deepl-title">DeepL Log Analytics Demo</div>',
+    '<div class="deepl-title">DeepL API Usage Logger</div>',
     unsafe_allow_html=True,
 )
 
@@ -345,5 +345,5 @@ to a local DuckDB file, and Streamlit serves the dashboard with no external depe
 The pattern is meant to show what types of reporting users can build themselves when they need
 more flexibility than DeepL offers via the API Usage tab, admin analytics API, and /usage endpoint.
 
-The project is open source under the MIT license and can be found here in GitHub: https://github.com/DeepLcom/deepl-api-log-analytics-demo
+The project is open source under the MIT license and can be found here in GitHub: https://github.com/DeepLcom/deepl-api-usage-logger
     """)
