@@ -1,14 +1,41 @@
 # DeepL Log Analytics Demo
 
-A reference implementation showing how to capture per-request text and document translation usage data from the DeepL API and visualize it in a local dashboard. Built with Python, DuckDB, and Streamlit.
+A reference implementation showing how to capture _per-request_ text and document translation usage data from the DeepL API and visualize it in a local dashboard. Built with Python, DuckDB, and Streamlit.
+
+## Screenshots
+
+![DeepL Log Analytics Demo — Usage tab](static/deepl-log-analytics-usage.png)
+
+![DeepL Log Analytics Demo — Errors tab](static/deepl-log-analytics-errors.png)
+
+![DeepL Log Analytics Demo — SQL Explorer tab](static/deepl-log-analytics-explorer.png)
+
+
+## Quickstart
+
+```bash
+pip install -r requirements.txt
+cp .env.example .env
+# Fill in DEEPL_API_KEY and DEEPL_API_KEY_ALIAS in .env
+python3 generate_test_data.py   # creates and populates translation_usage.duckdb
+python3 -m streamlit run app.py  # open http://localhost:8501
+```
+
+To reset and regenerate from scratch:
+
+```bash
+python3 generate_test_data.py --reset
+```
 
 ## Why we published it
 
-DeepL provides API users with a range of out-of-the-box reporting tools (e.g. [CSV export](https://developers.deepl.com/docs/getting-started/managing-api-keys#get-api-key-level-usage), [admin analytics API](https://developers.deepl.com/api-reference/admin-api/organization-usage-analytics), [`/usage` endpoint](https://developers.deepl.com/api-reference/usage-and-quota)), but don't provide customers with raw, request-level usage and error data.
+If you're looking for custom reporting beyond our out-of-the-box capabilities ([CSV export](https://developers.deepl.com/docs/getting-started/managing-api-keys#get-api-key-level-usage), [admin analytics API](https://developers.deepl.com/api-reference/admin-api/organization-usage-analytics), [`/usage` endpoint](https://developers.deepl.com/api-reference/usage-and-quota)), you can log and analyze your usage data for maximum flexibility. 
 
-Some users need more flexibility than our reporting tools currently offer. We've seen users with advanced reporting requirements succeed by building their own dashboards on log-level data they capture themselves.
+Such a dataset makes it possible to inspect individual requests, group and filter your data based on usage of specific features, and get deeper insights on errors. 
 
-We wanted to share the pattern in case it's useful to others.
+This is a pattern that some of our users have implemented and find beneficial, and we want to share a reference with the broader DeepL API community. 
+
+If you're looking for a reference project using DeepL's admin analytics API, you can find it [here.](https://github.com/DeepLcom/usage-analytics-demo-dashboard)
 
 ## What it does
 
@@ -43,9 +70,19 @@ Data is stored in a local DuckDB file and visualised via a four-tab Streamlit da
 
 **About**: overview of the demo.
 
-## Translation types
 
-### Text translation
+## Generating test data
+
+`generate_test_data.py` sends real text and document translation requests to the DeepL API and triggers four real API errors to exercise the error logging path: an invalid API key (403), an unsupported target language, a document translation where source and target language are the same, and an unsupported file type (SVG). Test document files are created under `test_docs/`.
+
+> [!NOTE]
+> Running the test data generator makes real API calls and will accrue billable usage in your account.
+
+### Generating data manually
+
+If you want to generate text and/or document translation usage data without using `generate_test_data.py`, here's how to do so:
+
+#### Text translation
 
 ```python
 from translator import translate
@@ -53,7 +90,7 @@ from translator import translate
 results = translate(["Hello, world!"], target_lang="DE", reporting_tag="my-team")
 ```
 
-### Document translation
+#### Document translation
 
 ```python
 from translator import translate_document
@@ -62,30 +99,6 @@ translate_document("input.docx", "output.docx", target_lang="DE", reporting_tag=
 ```
 
 Supported document types: TXT, SRT, PDF, DOCX, XLSX, PPTX, XLIFF, HTML, PNG, JPG, JPEG. The document type is inferred from the input file extension and stored in the `document_type` column.
-
-## Quickstart
-
-```bash
-pip install -r requirements.txt
-cp .env.example .env
-# Fill in DEEPL_API_KEY and DEEPL_API_KEY_ALIAS in .env
-python3 generate_test_data.py   # creates and populates translation_usage.duckdb
-python3 -m streamlit run app.py  # open http://localhost:8501
-```
-
-The database file is not included in the repository. `generate_test_data.py` creates it on first run. You can run the dashboard before running the generator — it handles empty state gracefully; a page refresh after the generator finishes will show the new data.
-
-To reset and regenerate from scratch:
-
-```bash
-python3 generate_test_data.py --reset
-```
-
-## Generating test data
-
-`generate_test_data.py` sends real text and document translation requests to the DeepL API and triggers four real API errors to exercise the error logging path: an invalid API key (403), an unsupported target language, a document translation where source and target language are the same, and an unsupported file type (SVG). Test document files are created under `test_docs/`.
-
-Running the test data generator makes real API calls and will accrue billable usage in your account.
 
 ## Configuration
 
@@ -98,13 +111,13 @@ All configuration is via `.env`:
 | `DEEPL_DB_PATH` | Path to the DuckDB file (default: `translation_usage.duckdb`) |
 | `SQL_TIMEOUT_SECONDS` | Maximum query execution time in the SQL Explorer (default: `30`) |
 
-## API key alias — one instance per key
-
-`DEEPL_API_KEY_ALIAS` is a deploy-time environment variable, so each running instance of the wrapper carries a single fixed alias. If you have multiple services making DeepL API calls and want to log them all to the same table with distinct key identifiers, run one instance of the wrapper per service, each with its own `.env` setting a different `DEEPL_API_KEY_ALIAS`. The alias is set at deploy time rather than per call, which keeps the logging layer simple and avoids leaking credential material into application code.
-
 ## Logging is non-blocking
 
 Log writes happen on a dedicated background thread via a bounded in-memory queue (`maxsize=5000`). Translation calls return immediately regardless of write queue state. If the queue is full, log entries are dropped rather than blocking the caller. Degraded logging, never degraded translation. Errors are logged on the same queue using the same drop-rather-than-block policy.
+
+## API key alias — one instance per key
+
+`DEEPL_API_KEY_ALIAS` is a deploy-time environment variable, so each running instance of the wrapper carries a single fixed alias. If you have multiple services making DeepL API calls and want to log them all to the same table with distinct key identifiers, run one instance of the wrapper per service, each with its own `.env` setting a different `DEEPL_API_KEY_ALIAS`. The alias is set at deploy time rather than per call, which keeps the logging layer simple and avoids leaking credential material into application code.
 
 ## Adapting for production
 

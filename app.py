@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 
 load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
 
-from db import get_connection
+from db import get_connection, init_db
 
 st.set_page_config(page_title="DeepL Log Analytics Demo", page_icon="🪵", layout="wide")
 
@@ -62,6 +62,15 @@ st.markdown(
 
 @st.cache_resource
 def _get_conn():
+    db_path = os.environ.get(
+        "DEEPL_DB_PATH",
+        os.path.join(os.path.dirname(__file__), "translation_usage.duckdb"),
+    )
+    if not os.path.exists(db_path):
+        # Bootstrap an empty schema so the dashboard renders before any data exists.
+        rw = get_connection()
+        init_db(rw)
+        rw.close()
     return get_connection(read_only=True)
 
 conn = _get_conn()
