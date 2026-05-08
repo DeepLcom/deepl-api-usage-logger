@@ -334,7 +334,7 @@ with tab_sql:
 with tab_about:
 
     st.markdown("""
-This demo shows how to logper-request usage data for the DeepL API (billed characters,
+This demo shows how to log per-request usage data for the DeepL API (billed characters,
 language pairs, reporting tags, and API key identifiers) and explore it through a local dashboard.
 It covers both text and document translation, and captures errors alongside successful requests so
 teams can track usage and reliability in one place.
