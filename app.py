@@ -292,8 +292,11 @@ with tab_errors:
         st.dataframe(display_err_df, use_container_width=True, hide_index=True)
 
 # ── SQL Explorer tab ───────────────────────────────────────────────────────────
-with tab_sql:
-
+# Wrapped in a fragment so the "Run" click reruns only this block, preserving
+# the active tab. Without this, clicking Run triggers a full app rerun and
+# Streamlit resets the visible tab to the first one.
+@st.fragment
+def _sql_explorer():
     st.caption("Query the `translation_usage` table directly using DuckDB SQL.")
 
     default_query = "SELECT *\nFROM translation_usage\nLIMIT 50"
@@ -329,6 +332,10 @@ with tab_sql:
                 mime="text/csv",
             )
             st.dataframe(result, use_container_width=True, hide_index=True)
+
+
+with tab_sql:
+    _sql_explorer()
 
 # ── About tab ──────────────────────────────────────────────────────────────────
 with tab_about:
