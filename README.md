@@ -4,11 +4,11 @@ A reference implementation showing how to capture _per-request_ text and documen
 
 ## Screenshots
 
-![DeepL Log Analytics Demo — Usage tab](static/deepl-log-analytics-usage.png)
+<img src="static/deepl-log-analytics-usage.png" alt="DeepL Log Analytics Demo — Usage tab" width="600">
 
-![DeepL Log Analytics Demo — Errors tab](static/deepl-log-analytics-errors.png)
+<img src="static/deepl-log-analytics-errors.png" alt="DeepL Log Analytics Demo — Errors tab" width="600">
 
-![DeepL Log Analytics Demo — SQL Explorer tab](static/deepl-log-analytics-explorer.png)
+<img src="static/deepl-log-analytics-explorer.png" alt="DeepL Log Analytics Demo — SQL Explorer tab" width="600">
 
 
 ## Quickstart
