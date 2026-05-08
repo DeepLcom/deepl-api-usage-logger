@@ -1,4 +1,4 @@
-# DeepL Log Analytics Demo
+# DeepL API Usage Logger
 
 A reference implementation showing how to capture _per-request_ text and document translation usage data from the DeepL API and visualize it in a local dashboard. Built with Python, DuckDB, and Streamlit.
 
@@ -6,9 +6,9 @@ A reference implementation showing how to capture _per-request_ text and documen
 
 <table>
   <tr>
-    <td><img src="static/deepl-log-analytics-usage.png" alt="Usage tab"></td>
-    <td><img src="static/deepl-log-analytics-errors.png" alt="Errors tab"></td>
-    <td><img src="static/deepl-log-analytics-explorer.png" alt="SQL Explorer tab"></td>
+    <td><img src="static/deepl-api-usage-logger-usage.png" alt="Usage tab"></td>
+    <td><img src="static/deepl-api-usage-logger-errors.png" alt="Errors tab"></td>
+    <td><img src="static/deepl-api-usage-logger-explorer.png" alt="SQL Explorer tab"></td>
   </tr>
 </table>
 
