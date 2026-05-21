@@ -157,3 +157,8 @@ This is a reference pattern, not a production-ready drop-in. The design choices 
 **Observability**
 
 - The logging layer has no instrumentation of its own. There is no way to tell from the outside how many entries have been dropped, how deep the queue is, or whether the worker thread has silently died. For production, expose metrics (queue depth, drop count, write latency, worker health) to your observability platform.
+
+## Disclaimer
+
+> [!IMPORTANT]
+> This project is a sample reference implementation and is provided as-is without warranties or guarantees. You are responsible for ensuring its use complies with your data handling, privacy, and security requirements.

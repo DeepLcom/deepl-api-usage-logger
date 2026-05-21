@@ -1,0 +1,16 @@
+DeepL API Usage Logger
+Copyright (c) 2026 DeepL SE
+
+This project includes the following third-party software:
+
+Streamlit
+  License: Apache License 2.0
+  https://github.com/streamlit/streamlit
+  Full license text: https://www.apache.org/licenses/LICENSE-2.0
+
+Other dependencies (permissive licenses; listed for completeness):
+  - deepl          MIT           https://github.com/DeepLcom/deepl-python
+  - duckdb         MIT           https://github.com/duckdb/duckdb
+  - python-dotenv  BSD 3-Clause  https://github.com/theskumar/python-dotenv
+  - pandas         BSD 3-Clause  https://github.com/pandas-dev/pandas
+  - numpy          BSD 3-Clause  https://github.com/numpy/numpy
