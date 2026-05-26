@@ -64,7 +64,7 @@ Data is stored in a local DuckDB file and visualised via a four-tab Streamlit da
 
 ## Dashboard tabs
 
-**Usage**: successful requests only (`is_success = true`). Summary metrics (billed characters, request count, language pairs) plus a breakdown table groupable by any combination of date, language pair, reporting tag, API key, and translation type. CSV export on the breakdown table.
+**Usage**: successful requests only (`is_success = true`). Summary metrics (billed characters, request count, language pairs) plus a breakdown table groupable by any combination of date, language pair, reporting tag, API key, and translation type. Batched text translation requests produce one row per text, all sharing the same `request_id`. CSV export on the breakdown table.
 
 **Errors**: failed requests only (`is_success = false`). Total error count plus a breakdown table groupable by date, API key, HTTP status, document type, error code, and error message. CSV export on the breakdown table.
 
