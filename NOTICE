@@ -6,7 +6,7 @@ This project includes the following third-party software:
 Streamlit
   License: Apache License 2.0
   https://github.com/streamlit/streamlit
-  Full license text: https://www.apache.org/licenses/LICENSE-2.0
+  https://github.com/streamlit/streamlit/blob/develop/NOTICES
 
 Other dependencies (permissive licenses; listed for completeness):
   - deepl          MIT           https://github.com/DeepLcom/deepl-python
